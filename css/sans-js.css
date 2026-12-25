@@ -1,0 +1,24 @@
+html { scroll-behavior: smooth; }
+html { overflow-y: auto; }
+.poste { position: static; height: auto; min-height: 100vh; overflow: visible; grid-template-rows: auto; padding: 0; }
+.poste::after { display: none; }
+.defile { overflow: visible; }
+.menu { position: sticky; top: 0; align-self: start; height: 100vh; z-index: 5; }
+main { container-type: inline-size; overflow: visible; }
+.page { visibility: visible; padding: 48px 0; }
+.long .fonctions { min-height: 0; padding-bottom: 0; }
+.atouts, .atouts .fixe { height: auto; position: static; padding-bottom: 24px; }
+.montage { width: min(94cqw, 760px); }
+.calque, .centre { position: static; height: auto; transform: none; }
+.fantome, .etoile, .parasites, .lueurs, .curseur, .commandes, .piste, .invite, .trame { display: none; }
+.magnetoscope canvas, .magnetoscope .poignee, .magnetoscope .barre { display: none; }
+.magnetoscope { padding-bottom: var(--cadre); }
+.magnetoscope .ecran { aspect-ratio: auto; clip-path: none; }
+.magnetoscope video { position: static; height: auto; opacity: 1; pointer-events: auto; }
+.tele { height: auto; }
+.carrousel .ecran { aspect-ratio: auto; clip-path: none; }
+.diapo, .diapo[hidden] { display: block; position: relative; inset: auto; aspect-ratio: 4 / 3; margin-bottom: 12px; }
+
+@media (max-width: 719px) and (min-height: 520px), (max-width: 559px) {
+  .menu { height: auto; background: #2a1018; }
+}

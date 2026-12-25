@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <title>KTOD</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="KTOD, a macOS menu bar app: retro CRT and VHS filters in real time across your whole screen, with RetroArch shader import.">
+  <meta name="theme-color" content="#2a1018">
+  <link rel="icon" href="img/icone.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/icone-180.png">
+  <link rel="preload" href="polices/vt323.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <noscript><link rel="stylesheet" href="css/sans-js.css"></noscript>
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true">
+    <defs>
+      <linearGradient id="couchant" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="8"><stop offset="0" stop-color="#ff62a6"/><stop offset="0.25" stop-color="#ff62a6"/><stop offset="0.25" stop-color="#ff6a4d"/><stop offset="0.5" stop-color="#ff6a4d"/><stop offset="0.5" stop-color="#ff9020"/><stop offset="0.75" stop-color="#ff9020"/><stop offset="0.75" stop-color="#ffc23d"/><stop offset="1" stop-color="#ffc23d"/></linearGradient>
+      <path id="m-crt" d="M1 0h5v1h-5zM0 1h6v1h-6zM0 2h2v1h-2zM0 3h2v1h-2zM0 4h2v1h-2zM0 5h2v1h-2zM0 6h6v1h-6zM1 7h5v1h-5zM7 0h5v1h-5zM7 1h6v1h-6zM7 2h2v1h-2zM11 2h2v1h-2zM7 3h6v1h-6zM7 4h5v1h-5zM7 5h2v1h-2zM10 5h2v1h-2zM7 6h2v1h-2zM11 6h2v1h-2zM7 7h2v1h-2zM11 7h2v1h-2zM14 0h6v1h-6zM14 1h6v1h-6zM16 2h2v1h-2zM16 3h2v1h-2zM16 4h2v1h-2zM16 5h2v1h-2zM16 6h2v1h-2zM16 7h2v1h-2z"/>
+      <path id="m-vhs" d="M0 0h2v1h-2zM4 0h2v1h-2zM0 1h2v1h-2zM4 1h2v1h-2zM0 2h2v1h-2zM4 2h2v1h-2zM0 3h2v1h-2zM4 3h2v1h-2zM0 4h2v1h-2zM4 4h2v1h-2zM0 5h6v1h-6zM1 6h4v1h-4zM2 7h2v1h-2zM7 0h2v1h-2zM11 0h2v1h-2zM7 1h2v1h-2zM11 1h2v1h-2zM7 2h2v1h-2zM11 2h2v1h-2zM7 3h6v1h-6zM7 4h6v1h-6zM7 5h2v1h-2zM11 5h2v1h-2zM7 6h2v1h-2zM11 6h2v1h-2zM7 7h2v1h-2zM11 7h2v1h-2zM15 0h5v1h-5zM14 1h6v1h-6zM14 2h2v1h-2zM14 3h5v1h-5zM15 4h5v1h-5zM18 5h2v1h-2zM14 6h6v1h-6zM14 7h5v1h-5z"/>
+      <path id="m-feature" d="M0 0h6v1h-6zM0 1h6v1h-6zM0 2h2v1h-2zM0 3h5v1h-5zM0 4h5v1h-5zM0 5h2v1h-2zM0 6h2v1h-2zM0 7h2v1h-2zM7 0h6v1h-6zM7 1h6v1h-6zM7 2h2v1h-2zM7 3h5v1h-5zM7 4h5v1h-5zM7 5h2v1h-2zM7 6h6v1h-6zM7 7h6v1h-6zM15 0h4v1h-4zM14 1h6v1h-6zM14 2h2v1h-2zM18 2h2v1h-2zM14 3h2v1h-2zM18 3h2v1h-2zM14 4h6v1h-6zM14 5h6v1h-6zM14 6h2v1h-2zM18 6h2v1h-2zM14 7h2v1h-2zM18 7h2v1h-2zM21 0h6v1h-6zM21 1h6v1h-6zM23 2h2v1h-2zM23 3h2v1h-2zM23 4h2v1h-2zM23 5h2v1h-2zM23 6h2v1h-2zM23 7h2v1h-2zM28 0h2v1h-2zM32 0h2v1h-2zM28 1h2v1h-2zM32 1h2v1h-2zM28 2h2v1h-2zM32 2h2v1h-2zM28 3h2v1h-2zM32 3h2v1h-2zM28 4h2v1h-2zM32 4h2v1h-2zM28 5h2v1h-2zM32 5h2v1h-2zM28 6h6v1h-6zM29 7h4v1h-4zM35 0h5v1h-5zM35 1h6v1h-6zM35 2h2v1h-2zM39 2h2v1h-2zM35 3h6v1h-6zM35 4h5v1h-5zM35 5h2v1h-2zM38 5h2v1h-2zM35 6h2v1h-2zM39 6h2v1h-2zM35 7h2v1h-2zM39 7h2v1h-2zM42 0h6v1h-6zM42 1h6v1h-6zM42 2h2v1h-2zM42 3h5v1h-5zM42 4h5v1h-5zM42 5h2v1h-2zM42 6h6v1h-6zM42 7h6v1h-6z"/>
+      <path id="m-download" d="M0 0h5v1h-5zM0 1h6v1h-6zM0 2h2v1h-2zM4 2h2v1h-2zM0 3h2v1h-2zM4 3h2v1h-2zM0 4h2v1h-2zM4 4h2v1h-2zM0 5h2v1h-2zM4 5h2v1h-2zM0 6h6v1h-6zM0 7h5v1h-5zM8 0h4v1h-4zM7 1h6v1h-6zM7 2h2v1h-2zM11 2h2v1h-2zM7 3h2v1h-2zM11 3h2v1h-2zM7 4h2v1h-2zM11 4h2v1h-2zM7 5h2v1h-2zM11 5h2v1h-2zM7 6h6v1h-6zM8 7h4v1h-4zM14 0h2v1h-2zM17 0h2v1h-2zM20 0h2v1h-2zM14 1h2v1h-2zM17 1h2v1h-2zM20 1h2v1h-2zM14 2h2v1h-2zM17 2h2v1h-2zM20 2h2v1h-2zM14 3h2v1h-2zM17 3h2v1h-2zM20 3h2v1h-2zM14 4h2v1h-2zM17 4h2v1h-2zM20 4h2v1h-2zM14 5h2v1h-2zM17 5h2v1h-2zM20 5h2v1h-2zM14 6h8v1h-8zM15 7h6v1h-6zM23 0h2v1h-2zM28 0h2v1h-2zM23 1h3v1h-3zM28 1h2v1h-2zM23 2h4v1h-4zM28 2h2v1h-2zM23 3h7v1h-7zM23 4h2v1h-2zM26 4h4v1h-4zM23 5h2v1h-2zM27 5h3v1h-3zM23 6h2v1h-2zM28 6h2v1h-2zM23 7h2v1h-2zM28 7h2v1h-2zM31 0h2v1h-2zM31 1h2v1h-2zM31 2h2v1h-2zM31 3h2v1h-2zM31 4h2v1h-2zM31 5h2v1h-2zM31 6h5v1h-5zM31 7h5v1h-5zM38 0h4v1h-4zM37 1h6v1h-6zM37 2h2v1h-2zM41 2h2v1h-2zM37 3h2v1h-2zM41 3h2v1h-2zM37 4h2v1h-2zM41 4h2v1h-2zM37 5h2v1h-2zM41 5h2v1h-2zM37 6h6v1h-6zM38 7h4v1h-4zM45 0h4v1h-4zM44 1h6v1h-6zM44 2h2v1h-2zM48 2h2v1h-2zM44 3h2v1h-2zM48 3h2v1h-2zM44 4h6v1h-6zM44 5h6v1h-6zM44 6h2v1h-2zM48 6h2v1h-2zM44 7h2v1h-2zM48 7h2v1h-2zM51 0h5v1h-5zM51 1h6v1h-6zM51 2h2v1h-2zM55 2h2v1h-2zM51 3h2v1h-2zM55 3h2v1h-2zM51 4h2v1h-2zM55 4h2v1h-2zM51 5h2v1h-2zM55 5h2v1h-2zM51 6h6v1h-6zM51 7h5v1h-5z"/>
+      <g id="m-cafe"><path d="M0 0h5v1h-5zM0 1h6v1h-6zM0 2h2v1h-2zM4 2h2v1h-2zM0 3h5v1h-5zM0 4h5v1h-5zM0 5h2v1h-2zM4 5h2v1h-2zM0 6h6v1h-6zM0 7h5v1h-5zM7 0h2v1h-2zM11 0h2v1h-2zM7 1h2v1h-2zM11 1h2v1h-2zM7 2h2v1h-2zM11 2h2v1h-2zM7 3h2v1h-2zM11 3h2v1h-2zM7 4h2v1h-2zM11 4h2v1h-2zM7 5h2v1h-2zM11 5h2v1h-2zM7 6h6v1h-6zM8 7h4v1h-4zM14 0h2v1h-2zM18 0h2v1h-2zM14 1h2v1h-2zM18 1h2v1h-2zM14 2h2v1h-2zM18 2h2v1h-2zM14 3h6v1h-6zM15 4h4v1h-4zM16 5h2v1h-2zM16 6h2v1h-2zM16 7h2v1h-2z"/><path transform="translate(24 0)" d="M0 0h2v1h-2zM6 0h2v1h-2zM0 1h3v1h-3zM5 1h3v1h-3zM0 2h8v1h-8zM0 3h8v1h-8zM0 4h2v1h-2zM3 4h2v1h-2zM6 4h2v1h-2zM0 5h2v1h-2zM6 5h2v1h-2zM0 6h2v1h-2zM6 6h2v1h-2zM0 7h2v1h-2zM6 7h2v1h-2zM9 0h6v1h-6zM9 1h6v1h-6zM9 2h2v1h-2zM9 3h5v1h-5zM9 4h5v1h-5zM9 5h2v1h-2zM9 6h6v1h-6zM9 7h6v1h-6z"/><path transform="translate(43 0)" d="M1 0h4v1h-4zM0 1h6v1h-6zM0 2h2v1h-2zM4 2h2v1h-2zM0 3h2v1h-2zM4 3h2v1h-2zM0 4h6v1h-6zM0 5h6v1h-6zM0 6h2v1h-2zM4 6h2v1h-2zM0 7h2v1h-2zM4 7h2v1h-2z"/><path transform="translate(53 0)" d="M1 0h5v1h-5zM0 1h6v1h-6zM0 2h2v1h-2zM0 3h2v1h-2zM0 4h2v1h-2zM0 5h2v1h-2zM0 6h6v1h-6zM1 7h5v1h-5zM8 0h4v1h-4zM7 1h6v1h-6zM7 2h2v1h-2zM11 2h2v1h-2zM7 3h2v1h-2zM11 3h2v1h-2zM7 4h2v1h-2zM11 4h2v1h-2zM7 5h2v1h-2zM11 5h2v1h-2zM7 6h6v1h-6zM8 7h4v1h-4zM14 0h6v1h-6zM14 1h6v1h-6zM14 2h2v1h-2zM14 3h5v1h-5zM14 4h5v1h-5zM14 5h2v1h-2zM14 6h2v1h-2zM14 7h2v1h-2zM21 0h6v1h-6zM21 1h6v1h-6zM21 2h2v1h-2zM21 3h5v1h-5zM21 4h5v1h-5zM21 5h2v1h-2zM21 6h2v1h-2zM21 7h2v1h-2zM28 0h6v1h-6zM28 1h6v1h-6zM28 2h2v1h-2zM28 3h5v1h-5zM28 4h5v1h-5zM28 5h2v1h-2zM28 6h6v1h-6zM28 7h6v1h-6zM35 0h6v1h-6zM35 1h6v1h-6zM35 2h2v1h-2zM35 3h5v1h-5zM35 4h5v1h-5zM35 5h2v1h-2zM35 6h6v1h-6zM35 7h6v1h-6z"/></g>
+      <path id="m-avant" d="M0 0h5v1h-5zM0 1h6v1h-6zM0 2h2v1h-2zM4 2h2v1h-2zM0 3h5v1h-5zM0 4h5v1h-5zM0 5h2v1h-2zM4 5h2v1h-2zM0 6h6v1h-6zM0 7h5v1h-5zM7 0h6v1h-6zM7 1h6v1h-6zM7 2h2v1h-2zM7 3h5v1h-5zM7 4h5v1h-5zM7 5h2v1h-2zM7 6h6v1h-6zM7 7h6v1h-6zM14 0h6v1h-6zM14 1h6v1h-6zM14 2h2v1h-2zM14 3h5v1h-5zM14 4h5v1h-5zM14 5h2v1h-2zM14 6h2v1h-2zM14 7h2v1h-2zM22 0h4v1h-4zM21 1h6v1h-6zM21 2h2v1h-2zM25 2h2v1h-2zM21 3h2v1h-2zM25 3h2v1h-2zM21 4h2v1h-2zM25 4h2v1h-2zM21 5h2v1h-2zM25 5h2v1h-2zM21 6h6v1h-6zM22 7h4v1h-4zM28 0h5v1h-5zM28 1h6v1h-6zM28 2h2v1h-2zM32 2h2v1h-2zM28 3h6v1h-6zM28 4h5v1h-5zM28 5h2v1h-2zM31 5h2v1h-2zM28 6h2v1h-2zM32 6h2v1h-2zM28 7h2v1h-2zM32 7h2v1h-2zM35 0h6v1h-6zM35 1h6v1h-6zM35 2h2v1h-2zM35 3h5v1h-5zM35 4h5v1h-5zM35 5h2v1h-2zM35 6h6v1h-6zM35 7h6v1h-6z"/>
+      <path id="m-apres" d="M1 0h4v1h-4zM0 1h6v1h-6zM0 2h2v1h-2zM4 2h2v1h-2zM0 3h2v1h-2zM4 3h2v1h-2zM0 4h6v1h-6zM0 5h6v1h-6zM0 6h2v1h-2zM4 6h2v1h-2zM0 7h2v1h-2zM4 7h2v1h-2zM7 0h6v1h-6zM7 1h6v1h-6zM7 2h2v1h-2zM7 3h5v1h-5zM7 4h5v1h-5zM7 5h2v1h-2zM7 6h2v1h-2zM7 7h2v1h-2zM14 0h6v1h-6zM14 1h6v1h-6zM16 2h2v1h-2zM16 3h2v1h-2zM16 4h2v1h-2zM16 5h2v1h-2zM16 6h2v1h-2zM16 7h2v1h-2zM21 0h6v1h-6zM21 1h6v1h-6zM21 2h2v1h-2zM21 3h5v1h-5zM21 4h5v1h-5zM21 5h2v1h-2zM21 6h6v1h-6zM21 7h6v1h-6zM28 0h5v1h-5zM28 1h6v1h-6zM28 2h2v1h-2zM32 2h2v1h-2zM28 3h6v1h-6zM28 4h5v1h-5zM28 5h2v1h-2zM31 5h2v1h-2zM28 6h2v1h-2zM32 6h2v1h-2zM28 7h2v1h-2zM32 7h2v1h-2z"/>
+      <path id="etoile" d="M6 0h1v1h-1zM6 1h1v1h-1zM5 2h3v1h-3zM5 3h3v1h-3zM4 4h5v1h-5zM2 5h9v1h-9zM0 6h13v1h-13zM2 7h9v1h-9zM4 8h5v1h-5zM5 9h3v1h-3zM5 10h3v1h-3zM6 11h1v1h-1zM6 12h1v1h-1z"/>
+      <path id="point" d="M4 0h1v1h-1zM4 1h1v1h-1zM3 2h3v1h-3zM2 3h5v1h-5zM0 4h9v1h-9zM2 5h5v1h-5zM3 6h3v1h-3zM4 7h1v1h-1zM4 8h1v1h-1z"/>
+      <path id="gauche" d="M4 0h1v2h-1zM3 1h1v2h-1zM2 2h1v2h-1zM1 3h1v3h-1zM0 4h1v1h-1zM2 5h1v2h-1zM3 6h1v2h-1zM4 7h1v2h-1z"/>
+      <path id="droite" d="M0 0h1v2h-1zM1 1h1v2h-1zM2 2h1v2h-1zM3 3h1v3h-1zM4 4h1v1h-1zM2 5h1v2h-1zM1 6h1v2h-1zM0 7h1v2h-1z"/>
+    </defs>
+  </svg>
+
+  <div class="poste">
+  <div class="lueurs" aria-hidden="true">
+    <canvas class="lueur" data-page="crt"></canvas>
+    <canvas class="lueur" data-page="vhs"></canvas>
+    <canvas class="lueur" data-page="feature" data-image="img/soleil.png"></canvas>
+    <canvas class="lueur" data-page="download" data-image="img/soleil.png"></canvas>
+  </div>
+
+  <header class="menu">
+    <h1><img class="pixel" src="img/logo-pixel.png" width="68" height="24" alt="KTOD"></h1>
+    <nav aria-label="Main menu">
+      <ul>
+        <li><a href="#crt">
+          <svg class="mot" style="--l: 22" viewBox="-1 0 22 8" shape-rendering="crispEdges" aria-hidden="true">
+            <use class="rose" href="#m-crt" x="-1" fill="#8a1748"/><use class="bleu" href="#m-crt" x="1" fill="#1d5570"/>
+            <use class="net" href="#m-crt" fill="#fff1d6"/><use class="allume" href="#m-crt" fill="url(#couchant)"/>
+          </svg>
+          <span class="lecteur">CRT</span>
+        </a></li>
+        <li><a href="#vhs">
+          <svg class="mot" style="--l: 22" viewBox="-1 0 22 8" shape-rendering="crispEdges" aria-hidden="true">
+            <use class="rose" href="#m-vhs" x="-1" fill="#8a1748"/><use class="bleu" href="#m-vhs" x="1" fill="#1d5570"/>
+            <use class="net" href="#m-vhs" fill="#fff1d6"/><use class="allume" href="#m-vhs" fill="url(#couchant)"/>
+          </svg>
+          <span class="lecteur">VHS</span>
+        </a></li>
+        <li><a href="#feature">
+          <svg class="mot" style="--l: 50" viewBox="-1 0 50 8" shape-rendering="crispEdges" aria-hidden="true">
+            <use class="rose" href="#m-feature" x="-1" fill="#8a1748"/><use class="bleu" href="#m-feature" x="1" fill="#1d5570"/>
+            <use class="net" href="#m-feature" fill="#fff1d6"/><use class="allume" href="#m-feature" fill="url(#couchant)"/>
+          </svg>
+          <span class="lecteur">Features</span>
+        </a></li>
+        <li><a href="#download">
+          <svg class="mot" style="--l: 59" viewBox="-1 0 59 8" shape-rendering="crispEdges" aria-hidden="true">
+            <use class="rose" href="#m-download" x="-1" fill="#8a1748"/><use class="bleu" href="#m-download" x="1" fill="#1d5570"/>
+            <use class="net" href="#m-download" fill="#fff1d6"/><use class="allume" href="#m-download" fill="url(#couchant)"/>
+          </svg>
+          <span class="lecteur">Download</span>
+        </a></li>
+      </ul>
+    </nav>
+    <a class="cafe" href="https://buymeacoffee.com/clementis" target="_blank" rel="noopener">
+      <svg class="tasse" viewBox="0 0 10 11" shape-rendering="crispEdges" aria-hidden="true"><path class="vapeur" d="M2 0h1v1h-1zM5 0h1v1h-1zM1 1h1v1h-1zM4 1h1v1h-1zM2 2h1v1h-1zM5 2h1v1h-1z" fill="#fff1d6"/><path d="M0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM0 7h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1z" fill="#ffb01f"/><path d="M0 10h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1z" fill="#ff6a4d"/></svg>
+      <svg class="mot" style="--l: 96" viewBox="-1 0 96 8" shape-rendering="crispEdges" aria-hidden="true"><use class="rose" href="#m-cafe" x="-1" fill="#8a1748"/><use class="bleu" href="#m-cafe" x="1" fill="#1d5570"/><use href="#m-cafe" fill="#fff1d6"/></svg>
+      <span class="lecteur">Buy me a coffee (opens in a new tab)</span>
+    </a>
+    <img class="soleil pixel" src="img/soleil.png" width="68" height="33" alt="">
+  </header>
+
+  <main>
+    <div class="trame" aria-hidden="true"></div>
+
+    <section class="page" id="crt" data-titre="CRT" aria-labelledby="titre-crt">
+      <h2 class="lecteur" id="titre-crt">CRT: before and after</h2>
+      <div class="calque"><div class="parasites"><img class="pixel" src="img/parasites.png" width="528" height="16" alt=""></div></div>
+      <div class="calque fantome avance" aria-hidden="true"><div class="centre"><div class="silhouette"></div></div></div>
+      <div class="calque fantome retard" aria-hidden="true"><div class="centre"><div class="silhouette"></div></div></div>
+      <div class="calque devant">
+        <div class="centre">
+          <div class="tele carrousel">
+            <div class="ecran">
+              <figure class="diapo">
+                <img class="avant" src="img/zelda-avant.webp" width="1152" height="864" alt="Before: The Legend of Zelda: Ocarina of Time title screen">
+                <img class="apres" src="img/zelda-apres-crt.webp" srcset="img/zelda-apres-crt-864.webp 864w, img/zelda-apres-crt.webp 1728w" sizes="(max-width: 912px) 100vw, 864px" width="1728" height="1296" alt="After: The Legend of Zelda: Ocarina of Time title screen, with the CRT filter">
+              </figure>
+              <figure class="diapo" hidden>
+                <img class="avant" src="img/mario-tennis-avant.webp" width="1152" height="864" alt="Before: Mario Tennis title screen" loading="lazy">
+                <img class="apres" src="img/mario-tennis-apres-crt.webp" srcset="img/mario-tennis-apres-crt-864.webp 864w, img/mario-tennis-apres-crt.webp 1728w" sizes="(max-width: 912px) 100vw, 864px" width="1728" height="1296" alt="After: Mario Tennis title screen, with the CRT filter" loading="lazy">
+              </figure>
+              <input class="curseur" type="range" min="0" max="100" step="0.5" value="50" aria-label="Divider between before and after">
+              <div class="poignee" aria-hidden="true"><svg viewBox="-1 -1 15 15" shape-rendering="crispEdges"><use href="#etoile" x="-1" fill="#8a1748"/><use href="#etoile" x="1" fill="#1d5570"/><use href="#etoile" fill="#fff1d6"/></svg></div>
+            </div>
+            <div class="barre">
+              <svg class="etiquette" style="--l: 41" viewBox="0 -3 41 11" shape-rendering="crispEdges" role="img" aria-label="Before"><use href="#m-avant" fill="#fff1d6"/></svg>
+              <div class="commandes">
+                <button class="fleche precedent" type="button" aria-label="Previous image"><svg viewBox="0 0 5 9" shape-rendering="crispEdges" aria-hidden="true"><use href="#gauche"/></svg></button>
+                <div class="points"></div>
+                <button class="fleche suivant" type="button" aria-label="Next image"><svg viewBox="0 0 5 9" shape-rendering="crispEdges" aria-hidden="true"><use href="#droite"/></svg></button>
+              </div>
+              <svg class="etiquette" style="--l: 34" viewBox="0 -3 34 11" shape-rendering="crispEdges" role="img" aria-label="After"><use href="#m-apres" fill="url(#couchant)"/></svg>
+            </div>
+            <p class="annonce lecteur" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="vhs" data-titre="VHS" aria-labelledby="titre-vhs">
+      <h2 class="lecteur" id="titre-vhs">VHS: before and after</h2>
+      <div class="calque"><div class="parasites"><img class="pixel" src="img/parasites.png" width="528" height="16" alt=""></div></div>
+      <div class="calque fantome avance" aria-hidden="true"><div class="centre"><div class="silhouette"></div></div></div>
+      <div class="calque fantome retard" aria-hidden="true"><div class="centre"><div class="silhouette"></div></div></div>
+      <div class="calque devant">
+        <div class="centre">
+          <div class="tele magnetoscope">
+            <div class="ecran">
+              <video src="video/twin-peaks-avant-apres.mp4" width="854" height="960" muted loop playsinline controls preload="none" aria-label="Twin Peaks trailer, before and after"></video>
+              <canvas class="avant" data-affiche="video/twin-peaks-avant.jpg" width="854" height="480" role="img" aria-label="Before: Twin Peaks trailer, original picture"></canvas>
+              <canvas class="apres" data-affiche="video/twin-peaks-apres.jpg" width="854" height="480" role="img" aria-label="After: the same trailer on VHS"></canvas>
+              <input class="curseur" type="range" min="0" max="100" step="0.5" value="50" aria-label="Divider between before and after">
+              <div class="poignee" aria-hidden="true"><svg viewBox="-1 -1 15 15" shape-rendering="crispEdges"><use href="#etoile" x="-1" fill="#8a1748"/><use href="#etoile" x="1" fill="#1d5570"/><use href="#etoile" fill="#fff1d6"/></svg></div>
+            </div>
+            <div class="barre">
+              <svg class="etiquette" style="--l: 41" viewBox="0 -3 41 11" shape-rendering="crispEdges" role="img" aria-label="Before"><use href="#m-avant" fill="#fff1d6"/></svg>
+              <div class="commandes">
+                <button class="icone lecture" type="button" aria-label="Play video"><svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path class="non" d="M2 0h1v9h-1zM3 1h1v7h-1zM4 2h1v5h-1zM5 3h1v3h-1zM6 4h1v1h-1z"/><path class="oui" d="M2 1h2v7h-2zM5 1h2v7h-2z"/></svg></button>
+                <button class="icone son" type="button" aria-label="Unmute"><svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path class="non" d="M0 3h2v3h-2zM2 2h1v5h-1zM3 1h1v7h-1zM5 3h1v1h-1zM7 3h1v1h-1zM6 4h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1z"/><path class="oui" d="M0 3h2v3h-2zM2 2h1v5h-1zM3 1h1v7h-1zM5 3h1v3h-1zM7 2h1v5h-1z"/></svg></button>
+              </div>
+              <svg class="etiquette" style="--l: 34" viewBox="0 -3 34 11" shape-rendering="crispEdges" role="img" aria-label="After"><use href="#m-apres" fill="url(#couchant)"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="calque etoile proche" aria-hidden="true"><svg style="--x: 12%" viewBox="-1 -1 15 15" shape-rendering="crispEdges"><use href="#etoile" y="-1" fill="#8a1748"/><use href="#etoile" y="1" fill="#1d5570"/><use href="#etoile" fill="#ffb01f"/></svg></div>
+      <div class="calque etoile tres-proche" aria-hidden="true"><svg style="--x: 74%" viewBox="-1 -1 15 15" shape-rendering="crispEdges"><use href="#etoile" y="-1" fill="#8a1748"/><use href="#etoile" y="1" fill="#1d5570"/><use href="#etoile" fill="#fff1d6"/></svg></div>
+    </section>
+
+    <section class="page" id="feature" data-titre="Features" aria-labelledby="titre-feature">
+      <div class="calque"><div class="parasites"><img class="pixel" src="img/parasites.png" width="528" height="16" alt=""></div></div>
+      <div class="calque">
+        <div class="centre defile long">
+          <div class="fonctions">
+            <h2 id="titre-feature">Features</h2>
+            <p>KTOD is a macOS app that applies retro CRT and VHS filters in real time.</p>
+            <p>The goal: plug in real retro hardware through a capture card, and bring the look of the era back to your screen.</p>
+          </div>
+          <div class="piste"></div>
+          <div class="atouts">
+            <div class="fixe">
+              <ul>
+                <li><svg viewBox="0 0 13 13" shape-rendering="crispEdges" aria-hidden="true"><use href="#etoile"/></svg><span>The filter appears live, on top of everything on your screen.</span></li>
+                <li><svg viewBox="0 0 13 13" shape-rendering="crispEdges" aria-hidden="true"><use href="#etoile"/></svg><span>KTOD stays in the menu bar, always one click away.</span></li>
+                <li><svg viewBox="0 0 13 13" shape-rendering="crispEdges" aria-hidden="true"><use href="#etoile"/></svg><span>You can import <b>.slang</b> and <b>.slangp</b> files from RetroArch.</span></li>
+              </ul>
+            </div>
+          </div>
+          <button class="invite" type="button">
+            <svg class="souris" viewBox="0 0 11 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h5v1h-5zM2 1h1v1h-1zM8 1h1v1h-1zM1 2h1v12h-1zM9 2h1v12h-1zM2 14h1v1h-1zM8 14h1v1h-1zM3 15h5v1h-5z"/><rect class="molette" x="5" y="3" width="1" height="3"/></svg>
+            <span>Scroll to see how it connects</span>
+            <svg class="chevrons" viewBox="0 0 9 11" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h2v1h-2zM1 1h2v1h-2zM2 2h2v1h-2zM3 3h3v1h-3zM4 4h1v1h-1zM5 2h2v1h-2zM6 1h2v1h-2zM7 0h2v1h-2z"/><path d="M0 6h2v1h-2zM1 7h2v1h-2zM2 8h2v1h-2zM3 9h3v1h-3zM4 10h1v1h-1zM5 8h2v1h-2zM6 7h2v1h-2zM7 6h2v1h-2z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="calque devant scene">
+        <div class="centre">
+          <div class="cadre-montage">
+          <svg class="montage" viewBox="0 -1 130 121" shape-rendering="crispEdges" role="img" aria-label="A retro console plugged into a capture card, connected over USB to a computer showing the game with the KTOD filter">
+            <defs><clipPath id="volet"><rect class="volet" x="26" y="3" width="76" height="57"/></clipPath></defs>
+            <g class="ordi"><rect x="14" y="0" width="100" height="63" fill="#8f8490"/><rect x="15" y="1" width="98" height="62" fill="#0b0508"/><rect x="17" y="3" width="94" height="57" fill="#000"/>
+              <g class="image">
+                <image href="img/scene-avant.webp" x="26" y="3" width="76" height="57" preserveAspectRatio="none"/>
+                <image href="img/scene-apres.webp" x="26" y="3" width="76" height="57" preserveAspectRatio="none" clip-path="url(#volet)"/>
+                <g class="trait" opacity="0"><rect x="-1" y="3" width="1" height="57" fill="#8a1748"/><rect x="0" y="3" width="1" height="57" fill="#fff1d6"/><rect x="1" y="3" width="1" height="57" fill="#1d5570"/><use href="#etoile" x="-6" y="25" fill="#fff1d6"/></g>
+              </g><rect x="12" y="63" width="104" height="2" fill="#5d5260"/><rect x="6" y="65" width="116" height="4" fill="#cfc4cc"/><rect x="54" y="65" width="20" height="1" fill="#8f8490"/><rect x="6" y="69" width="116" height="2" fill="#8f8490"/><rect x="10" y="71" width="108" height="1" fill="#000" opacity=".4"/><rect x="120" y="66" width="2" height="3" fill="#2a1724"/>
+            </g>
+            <g class="console"><g class="cartouche"><rect x="20" y="82" width="24" height="14" fill="#5a4a58"/><rect x="20" y="82" width="24" height="1" fill="#7d6a7a"/><rect x="23" y="84" width="18" height="8" fill="#fff1d6"/><rect x="23" y="84" width="18" height="1" fill="#f9468f"/><rect x="23" y="85" width="18" height="1" fill="#ff5a3c"/><rect x="23" y="86" width="18" height="1" fill="#ff8300"/><rect x="23" y="87" width="18" height="1" fill="#ffb01f"/></g><rect x="8" y="94" width="48" height="4" fill="#efe3d2"/><rect x="17" y="93" width="30" height="2" fill="#2a1724"/><rect x="4" y="98" width="56" height="12" fill="#d3c5b4"/><rect x="4" y="110" width="56" height="6" fill="#a2948a"/><rect x="4" y="100" width="22" height="1" fill="#f9468f"/><rect x="4" y="101" width="22" height="1" fill="#ff5a3c"/><rect x="4" y="102" width="22" height="1" fill="#ff8300"/><rect x="4" y="103" width="22" height="1" fill="#ffb01f"/><rect x="4" y="104" width="22" height="1" fill="#0b8f68"/><rect x="4" y="105" width="22" height="1" fill="#2463cf"/><rect x="31" y="101" width="7" height="4" fill="#c2185f"/><rect x="31" y="104" width="7" height="1" fill="#8a1748"/><rect x="41" y="101" width="7" height="4" fill="#8a7d78"/><rect x="41" y="104" width="7" height="1" fill="#6b605c"/><rect x="32" y="111" width="9" height="3" fill="#2a1724"/><rect x="47" y="111" width="9" height="3" fill="#2a1724"/><rect x="8" y="116" width="7" height="2" fill="#2a1724"/><rect x="49" y="116" width="7" height="2" fill="#2a1724"/><rect x="60" y="99" width="2" height="4" fill="#2a1724"/><rect x="4" y="118" width="58" height="1" fill="#000" opacity=".4"/><rect x="56" y="112" width="6" height="1" fill="#2a1724"/><rect x="61" y="112" width="1" height="3" fill="#2a1724"/><rect x="61" y="114" width="4" height="1" fill="#2a1724"/><rect x="66" y="109" width="24" height="9" fill="#d3c5b4"/><rect x="64" y="111" width="28" height="6" fill="#d3c5b4"/><rect x="66" y="117" width="24" height="1" fill="#a2948a"/><rect x="68" y="113" width="6" height="2" fill="#2a1724"/><rect x="70" y="111" width="2" height="6" fill="#2a1724"/><rect x="81" y="114" width="3" height="3" fill="#f9468f"/><rect x="86" y="111" width="3" height="3" fill="#ffb01f"/><rect class="diode" x="51" y="102" width="3" height="2" fill="#7dff9a"/></g>
+            <path class="cable" pathLength="1" d="M62 101H70V105H84V101H92" stroke="#fff1d6"/>
+            <path class="cable" pathLength="1" d="M120 101H127V67H122" stroke="#2bc4de"/>
+            <path class="flux" pathLength="1" d="M62 101H70V105H84V101H92"/>
+            <path class="flux" pathLength="1" d="M120 101H127V67H122"/>
+            <g class="carte"><rect x="95" y="94" width="22" height="14" fill="#2a1220"/><rect x="94" y="95" width="24" height="12" fill="#2a1220"/><rect x="95" y="94" width="22" height="1" fill="#8a5a70"/><rect x="95" y="107" width="22" height="1" fill="#0a0408"/><rect x="92" y="99" width="2" height="4" fill="#8f8490"/><rect x="118" y="99" width="2" height="4" fill="#8f8490"/><use href="#point" x="101.5" y="95.5" fill="#ffb01f"/><rect class="diode" x="98" y="105" width="16" height="1" fill="#ff62a6"/></g>
+            <rect class="fiche" x="-2" y="-2" width="4" height="4" fill="#fff1d6" transform="translate(92 101)" opacity="0"/>
+            <rect class="fiche" x="-2" y="-2" width="4" height="4" fill="#2bc4de" transform="translate(122 67)" opacity="0"/>
+          </svg>
+          <p class="legende">KTOD adds the retro filter.</p>
+          </div>
+        </div>
+      </div>
+      <div class="calque etoile proche" aria-hidden="true"><svg style="--x: 86%" viewBox="-1 -1 15 15" shape-rendering="crispEdges"><use href="#etoile" y="-1" fill="#8a1748"/><use href="#etoile" y="1" fill="#1d5570"/><use href="#etoile" fill="#ff8300"/></svg></div>
+      <div class="calque etoile tres-proche" aria-hidden="true"><svg style="--x: 8%" viewBox="-1 -1 15 15" shape-rendering="crispEdges"><use href="#etoile" y="-1" fill="#8a1748"/><use href="#etoile" y="1" fill="#1d5570"/><use href="#etoile" fill="#fff1d6"/></svg></div>
+    </section>
+
+    <section class="page" id="download" data-titre="Download" aria-labelledby="titre-download">
+      <div class="calque"><div class="parasites"><img class="pixel" src="img/parasites.png" width="528" height="16" alt=""></div></div>
+      <div class="calque">
+        <div class="centre defile">
+          <div class="liste">
+            <h2 id="titre-download">Download</h2>
+            <ul>
+              <li><a href="telechargements/KTOD_logo.svg" download>
+                <span>Full colour, light background</span> <span class="fichier">KTOD_logo</span> <span class="format">SVG</span>
+              </a></li>
+              <li><a href="telechargements/KTOD_logo_dark.svg" download>
+                <span>Full colour, dark background</span> <span class="fichier">KTOD_logo_dark</span> <span class="format">SVG</span>
+              </a></li>
+              <li><a href="telechargements/KTOD_mono_brown.svg" download>
+                <span>Single colour, brown</span> <span class="fichier">KTOD_mono_brown</span> <span class="format">SVG</span>
+              </a></li>
+              <li><a href="telechargements/KTOD_mono_cream.svg" download>
+                <span>Single colour, cream</span> <span class="fichier">KTOD_mono_cream</span> <span class="format">SVG</span>
+              </a></li>
+              <li><a href="telechargements/KTOD_CRT.png" download>
+                <span>CRT version</span> <span class="fichier">KTOD_CRT</span> <span class="format">PNG</span>
+              </a></li>
+              <li><a href="telechargements/Prism_CRT.icns" download>
+                <span>Mac icon</span> <span class="fichier">Prism_CRT</span> <span class="format">ICNS</span>
+              </a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="calque etoile proche" aria-hidden="true"><svg style="--x: 80%" viewBox="-1 -1 15 15" shape-rendering="crispEdges"><use href="#etoile" y="-1" fill="#8a1748"/><use href="#etoile" y="1" fill="#1d5570"/><use href="#etoile" fill="#f9468f"/></svg></div>
+      <div class="calque etoile tres-proche" aria-hidden="true"><svg style="--x: 16%" viewBox="-1 -1 15 15" shape-rendering="crispEdges"><use href="#etoile" y="-1" fill="#8a1748"/><use href="#etoile" y="1" fill="#1d5570"/><use href="#etoile" fill="#fff1d6"/></svg></div>
+    </section>
+  </main>
+  </div>
+  <div class="course" aria-hidden="true"></div>
+</body>
+</html>
