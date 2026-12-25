@@ -151,13 +151,18 @@
     }, calme.matches ? 0 : 960);
   }
 
-  liens.forEach((lien) => lien.addEventListener('click', (e) => {
+  [...liens, document.querySelector('.menu .accueil')].forEach((lien) => lien.addEventListener('click', (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     try { if (location.hash !== lien.hash) history.pushState(null, '', lien.hash); } catch {}
     sauter(lien.hash.slice(1));
   }));
   addEventListener('hashchange', () => sauter(location.hash.slice(1)));
+
+  const film = document.querySelector('#home iframe');
+  auChangement.set('home', (visible) => {
+    if (!visible) film.contentWindow?.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+  });
 
   function remesurer() {
     if (!debuts.length) return;

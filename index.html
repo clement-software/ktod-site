@@ -33,6 +33,7 @@
 
   <div class="poste">
   <div class="lueurs" aria-hidden="true">
+    <canvas class="lueur" data-page="home" data-image="img/soleil.png"></canvas>
     <canvas class="lueur" data-page="crt"></canvas>
     <canvas class="lueur" data-page="vhs"></canvas>
     <canvas class="lueur" data-page="feature" data-image="img/soleil.png"></canvas>
@@ -40,7 +41,7 @@
   </div>
 
   <header class="menu">
-    <h1><img class="pixel" src="img/logo-pixel.png" width="68" height="24" alt="KTOD"></h1>
+    <h1><a class="accueil" href="#home"><img class="pixel" src="img/logo-pixel.png" width="68" height="24" alt="KTOD, home"></a></h1>
     <nav aria-label="Main menu">
       <ul>
         <li><a href="#crt">
@@ -83,6 +84,22 @@
 
   <main>
     <div class="trame" aria-hidden="true"></div>
+
+    <section class="page" id="home" data-titre="Home" aria-labelledby="titre-home">
+      <h2 class="lecteur" id="titre-home">KTOD: real-time CRT and VHS filters for your whole Mac screen</h2>
+      <div class="calque"><div class="parasites"><img class="pixel" src="img/parasites.png" width="528" height="16" alt=""></div></div>
+      <div class="calque fantome avance" aria-hidden="true"><div class="centre"><div class="silhouette"></div></div></div>
+      <div class="calque fantome retard" aria-hidden="true"><div class="centre"><div class="silhouette"></div></div></div>
+      <div class="calque devant">
+        <div class="centre">
+          <div class="tele">
+            <div class="ecran">
+              <iframe src="https://www.youtube-nocookie.com/embed/xQ1u1HQoY3g?enablejsapi=1&amp;rel=0" title="Real-time CRT and VHS filters for your whole Mac screen with KTOD" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section class="page" id="crt" data-titre="CRT" aria-labelledby="titre-crt">
       <h2 class="lecteur" id="titre-crt">CRT: before and after</h2>
