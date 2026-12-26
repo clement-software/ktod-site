@@ -1,0 +1,61 @@
+name: 🐞 Report a bug
+description: Something crashed, flickered or looked suspiciously modern.
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "**Sorry, a system error has occurred.** Tell us what happened and we'll check the tracking."
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: And what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+      placeholder: |
+        1. Turn on the VHS filter
+        2. Open a full-screen app
+        3. ...
+  - type: dropdown
+    id: filter
+    attributes:
+      label: Which filter was on?
+      options:
+        - VHS
+        - Newpixie CRT
+        - Custom
+        - Imported shader
+        - None, or not sure
+    validations:
+      required: true
+  - type: input
+    id: ktod
+    attributes:
+      label: KTOD version
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      description: Apple menu > About This Mac
+    validations:
+      required: true
+  - type: input
+    id: mac
+    attributes:
+      label: Mac model
+      placeholder: MacBook Air M2
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshot, video or anything else
+      description: Drag and drop files here. If you imported a shader, tell us which one. A photo of the screen counts.

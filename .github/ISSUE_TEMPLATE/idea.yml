@@ -1,0 +1,20 @@
+name: 💡 Suggest an idea
+description: A filter, a telly, a setting. Every suggestion is welcome.
+title: "[Idea] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: Big, small or half-baked. No idea is too weird or too beige.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would it be great?
+  - type: textarea
+    id: extra
+    attributes:
+      label: Links, pictures, fond memories
