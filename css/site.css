@@ -88,13 +88,17 @@ button { font: inherit; color: inherit; }
 .menu ul { margin: 0; padding: 0; list-style: none; display: grid; gap: calc(var(--c) * 2); }
 .menu li a { display: block; padding: calc(var(--c) * 4) 0 calc(var(--c) * 4) calc(var(--c) * 5); }
 
+.liens { --p: 3px; display: flex; flex-direction: column; align-items: flex-start; margin-top: auto; }
+.liens + .soleil { margin-top: 0; }
+.github { display: flex; align-items: center; gap: calc(var(--p) * 4); padding: 8px 0 8px calc(var(--c) * 6); }
+.github .chat { flex: none; width: calc(var(--p) * 10); height: calc(var(--p) * 10); fill: var(--creme); }
+
 .cafe {
-  --p: 3px; display: flex; align-items: center; gap: calc(var(--p) * 4);
-  margin-top: auto; padding: 12px 0 12px calc(var(--c) * 6);
+  display: flex; align-items: center; gap: calc(var(--p) * 4);
+  padding: 12px 0 12px calc(var(--c) * 6);
 }
-.cafe .mot { --c: var(--p); flex: none; }
+.liens .mot { --c: var(--p); flex: none; }
 .cafe .tasse { flex: none; width: calc(var(--p) * 10); height: calc(var(--p) * 11); margin-top: calc(var(--p) * -3); }
-.cafe + .soleil { margin-top: 0; }
 
 .mot { height: calc(var(--c) * 8); width: calc(var(--c) * var(--l)); overflow: visible; }
 .mot .rose, .mot .bleu, .mot .allume { opacity: 0; }
@@ -327,13 +331,15 @@ main {
 @media (max-height: 519px) {
   :root { --marge: 12px; --barre: 52px; }
   .soleil { display: none; }
+  .liens { flex-direction: row; align-items: center; }
+  .liens .mot { display: none; }
   .barre .etiquette { width: calc(var(--l) * 2px); height: 22px; }
   .commandes button { width: 44px; height: 44px; }
   .points button { width: 28px; }
   .points svg { width: 27px; height: 27px; }
 }
 
-@media (max-width: 1279px), (max-height: 879px) { .cafe { --p: 2px; } }
+@media (max-width: 1279px), (max-height: 879px) { .liens { --p: 2px; } }
 @media (max-height: 659px) { .cafe { padding-top: 8px; padding-bottom: 8px; } }
 
 @media (max-height: 879px) and (min-width: 1280px) { :root { --c: 5px; } }
@@ -385,8 +391,10 @@ main {
   .menu li { flex: 1 1 auto; }
   .menu li a { padding: 14px 0; }
   .menu nav .mot { margin: 0 auto; }
-  .cafe { --p: 3px; position: absolute; z-index: 2; top: calc(env(safe-area-inset-top) + 12px); right: 12px; width: 56px; height: 56px; padding: 0; justify-content: center; }
-  .cafe .mot { display: none; }
+  .liens { --p: 3px; }
+  .cafe { position: absolute; z-index: 2; top: calc(env(safe-area-inset-top) + 12px); right: 12px; width: 56px; height: 56px; padding: 0; justify-content: center; }
+  .liens .mot { display: none; }
+  .github { position: absolute; z-index: 2; top: calc(env(safe-area-inset-top) + 12px); left: 12px; padding: 13px; }
   .soleil { display: none; }
   .parasites { padding: 6px 0; }
   .parasites img { height: 36px; }
